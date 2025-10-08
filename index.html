@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neza Market Order NOKOS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 10px;
+        }
+
+        .welcome-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin: 20px 0;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .welcome-text span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .warning {
+            background: rgba(255, 87, 34, 0.2);
+            border-left: 5px solid #ff5722;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffd700;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, transparent);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .product-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #ffd700;
+        }
+
+        .payment-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            padding: 25px;
+            width: 280px;
+            text-align: center;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-card:hover {
+            transform: scale(1.05);
+        }
+
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .payment-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .payment-details {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: #e0e0e0;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #ffd700, #ffaa00);
+            color: #333;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 215, 0, 0.3);
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        .contact-info {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+        }
+
+        .contact-info a {
+            color: #ffd700;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #b0b0b0;
+        }
+
+        .highlight {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .nokos-info {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 5px solid #ffd700;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+            
+            .payment-options {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                NEZA MARKET ORDER NOKOS
+            </div>
+            <h1 class="welcome-text" id="welcome-text"></h1>
+            <p class="tagline">Tempat terpercaya untuk mendapatkan Nomor Kosong WhatsApp dengan berbagai fungsi dan manfaat!</p>
+        </header>
+
+        <div class="info-box warning">
+            <h3><i class="fas fa-exclamation-triangle"></i> PERINGATAN!</h3>
+            <p>Sebelum membeli silakan masuk saluran owner terlebih dahulu agar mengetahui stock nya masih atau tidak!</p>
+            <a href="https://whatsapp.com/channel/0029VbAaWheJZg42G67Yw033" class="btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Saluran Owner
+            </a>
+        </div>
+
+        <div class="nokos-info">
+            <h3>Apa itu NOKOS?</h3>
+            <p>NOKOS adalah singkatan dari <span class="highlight">Nomor Kosong WhatsApp</span> yang bisa digunakan dalam bentuk apapun! 😍 Dan banyak fungsi-fungsi lainnya 😉</p>
+        </div>
+
+        <section class="products">
+            <h2 class="section-title">PRODUK NOKOS NEZA STORE</h2>
+            <p class="tagline" style="text-align: center;">PILIHLAH SALAH SATU NOKOS YANG INGIN ANDA PESAN!</p>
+            
+            <div class="products-grid" id="products-container">
+                <!-- Produk akan diisi oleh JavaScript -->
+            </div>
+        </section>
+
+        <section class="payment">
+            <h2 class="section-title">METODE PEMBAYARAN</h2>
+            <p class="tagline" style="text-align: center;">PILIHLAH PAYMENT YANG ANDA INGIN! QRIS BISA MINTA MELALUI WHATSAPP OWNER YA! 😉</p>
+            
+            <div class="payment-options">
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3 class="payment-name">DANA</h3>
+                    <p class="payment-details">085760854726<br>A/N: G**S *******</p>
+                    <a href="https://wa.me/6285760854726?text=Halo%20saya%20ingin%20melakukan%20pembayaran%20via%20DANA" class="btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Konfirmasi Pembayaran
+                    </a>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-icon">
+                        <i class="fab fa-google-pay"></i>
+                    </div>
+                    <h3 class="payment-name">GOPAY</h3>
+                    <p class="payment-details">085789458403<br>A/N: Nezaaja</p>
+                    <a href="https://wa.me/6285760854726?text=Halo%20saya%20ingin%20melakukan%20pembayaran%20via%20GOPAY" class="btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Konfirmasi Pembayaran
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="contact-info">
+            <h3>Informasi Penting</h3>
+            <p>Jika sudah silakan hubungi owner agar pesanan nya di konfirmasi jangan lupa kirim bukti transaksi agar terhindar dari penipuan!</p>
+            <p>Berikut nomor owner: <a href="https://wa.me/62857608547263" target="_blank">0857608547263</a></p>
+            
+            <p>Silakan masuk saluran testimoni mimin agar tidak kena clone! 😅</p>
+            <a href="https://whatsapp.com/channel/0029VbAkrKo7YSdBLcOvSM1R" class="btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> Saluran Testimoni
+            </a>
+        </div>
+
+        <footer>
+            <p>Semua pembelian alreff jika ada kendala 😍 Web ini dibuat oleh Neza agar pembeli simple saat ingin membeli NOKOS nya dan harga sudah tertata rapi! 😅</p>
+            <p>&copy; 2025-2026 Neza Market Order NOKOS. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Animasi teks welcome
+        const welcomeText = "HALLO SELAMAT DATANG JURAGAN YANG TERHORMAT";
+        const welcomeElement = document.getElementById('welcome-text');
+        
+        function animateText(text, element, delay = 100) {
+            element.innerHTML = '';
+            for (let i = 0; i < text.length; i++) {
+                const span = document.createElement('span');
+                span.textContent = text[i] === ' ' ? '\u00A0' : text[i];
+                span.style.animationDelay = `${i * delay}ms`;
+                element.appendChild(span);
+            }
+        }
+        
+        // Inisialisasi animasi teks
+        animateText(welcomeText, welcomeElement, 70);
+        
+        // Data produk
+        const products = [
+            { name: "MURID NOKOS", price: "Rp3.000" },
+            { name: "INDONESIA", price: "Rp5.000" },
+            { name: "RUSIA", price: "Rp18.000" },
+            { name: "UKRAINE", price: "Rp10.000" },
+            { name: "Kazakhstan", price: "Rp30.000" },
+            { name: "CHINA", price: "Rp10.000" },
+            { name: "PHILIPINES", price: "Rp6.000" },
+            { name: "Myanmar", price: "Rp10.000" },
+            { name: "MALAYSIA", price: "Rp13.000" },
+            { name: "KENYA", price: "Rp5.000" },
+            { name: "Tanzania", price: "Rp6.000" },
+            { name: "ISRAEL", price: "Rp13.000" },
+            { name: "HONGKONG", price: "Rp6.000" },
+            { name: "VIETNAM", price: "Rp6.000" },
+            { name: "POLAND", price: "Rp30.000" },
+            { name: "England", price: "Rp13.000" },
+            { name: "India", price: "Rp18.000" },
+            { name: "Cambodia", price: "Rp10.000" },
+            { name: "kyrgystan", price: "Rp30.000" },
+            { name: "madagascar", price: "Rp8.000" },
+            { name: "Dcongo", price: "Rp7.000" },
+            { name: "Nigeria", price: "Rp7.000" },
+            { name: "Macao", price: "Rp13.000" },
+            { name: "egypt", price: "Rp6.000" },
+            { name: "ireland", price: "Rp18.000" },
+            { name: "laos", price: "Rp9.000" },
+            { name: "haiti", price: "Rp8.000" },
+            { name: "Ivory", price: "Rp10.000" },
+            { name: "Gambia", price: "Rp8.000" },
+            { name: "serbia", price: "Rp8.000" },
+            { name: "Yemen", price: "Rp12.000" },
+            { name: "southafrica", price: "Rp5.000" },
+            { name: "Romania", price: "Rp15.000" },
+            { name: "Colombia", price: "Rp8.000" },
+            { name: "Estonia", price: "Rp13.000" },
+            { name: "Azerbaijan", price: "Rp10.000" },
+            { name: "Canada", price: "Rp7.000" },
+            { name: "Morocco", price: "Rp7.000" },
+            { name: "Ghana", price: "Rp5.000" },
+            { name: "Argentinia", price: "Rp10.000" },
+            { name: "uzbekistan", price: "Rp5.000" },
+            { name: "cameroon", price: "Rp7.000" },
+            { name: "chad", price: "Rp7.000" },
+            { name: "Germany", price: "Rp20.000" },
+            { name: "lithuania", price: "Rp20.000" },
+            { name: "croatia", price: "Rp24.000" },
+            { name: "sweden", price: "Rp18.000" },
+            { name: "iraq", price: "Rp8.000" },
+            { name: "Netherlands", price: "Rp33.000" },
+            { name: "Latvia", price: "Rp13.000" },
+            { name: "Austria", price: "Rp30.000" },
+            { name: "Belarus", price: "Rp17.000" },
+            { name: "Thailand", price: "Rp11.000" },
+            { name: "SaudiArabia", price: "Rp43.000" },
+            { name: "Mexico", price: "Rp37.000" },
+            { name: "taiwan", price: "Rp25.000" },
+            { name: "Spain", price: "Rp33.000" },
+            { name: "iran", price: "Rp7.000" },
+            { name: "algeria", price: "Rp8.000" },
+            { name: "slovenia", price: "Rp13.000" },
+            { name: "Bangladesh", price: "Rp13.000" },
+            { name: "senegal", price: "Rp7.000" },
+            { name: "turkey", price: "Rp20.000" },
+            { name: "Czech", price: "Rp20.000" },
+            { name: "srilanka", price: "Rp15.000" },
+            { name: "peru", price: "Rp13.000" },
+            { name: "Pakistan", price: "Rp10.000" },
+            { name: "NewZealand", price: "Rp30.000" },
+            { name: "Gibraltar", price: "Rp53.000" },
+            { name: "malta", price: "Rp17.000" },
+            { name: "singapore", price: "Rp37.000" },
+            { name: "Palestine", price: "Rp14.000" },
+            { name: "USA", price: "Rp18.000" },
+            { name: "capeverde", price: "Rp8.000" },
+            { name: "newcaledonia", price: "Rp8.000" },
+            { name: "seychelies", price: "Rp10.000" },
+            { name: "Japan", price: "Rp18.000" },
+            { name: "aruba", price: "Rp44.000" },
+            { name: "southsudan", price: "Rp13.000" },
+            { name: "Eritrea", price: "Rp10.000" },
+            { name: "autralia", price: "Rp35.000" }
+        ];
+        
+        // Render produk
+        const productsContainer = document.getElementById('products-container');
+        products.forEach(product => {
+            const productCard = document.createElement('div');
+            productCard.className = 'product-card';
+            productCard.innerHTML = `
+                <div class="product-name">${product.name}</div>
+                <div class="product-price">${product.price}</div>
+                <a href="https://wa.me/628576085472633?text=Halo,%20saya%20ingin%20memesan%20${encodeURIComponent(product.name)}%20NOKOS" class="btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Pesan Sekarang
+                </a>
+            `;
+            productsContainer.appendChild(productCard);
+        });
+        
+        // Membuat partikel background
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 50;
+        
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Ukuran acak antara 5px dan 30px
+            const size = Math.random() * 25 + 5;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Posisi awal acak
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            
+            // Warna dengan opacity acak
+            const opacity = Math.random() * 0.3 + 0.1;
+            particle.style.background = `rgba(255, 255, 255, ${opacity})`;
+            
+            // Durasi animasi acak antara 10s dan 30s
+            const duration = Math.random() * 20 + 10;
+            particle.style.animationDuration = `${duration}s`;
+            
+            // Delay animasi acak
+            const delay = Math.random() * 5;
+            particle.style.animationDelay = `${delay}s`;
+            
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>
